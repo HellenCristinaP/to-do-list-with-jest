@@ -1,0 +1,42 @@
+name: Workflow
+run-name: ${{ github.actor }} is testing out GitHub Actions 🚀
+on:
+  pull_request:
+    branches:
+      - main
+  push:
+    branches:
+      - main
+jobs:
+  build: 
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout actions
+        uses: actions/checkout@v7
+      - name: Install dependencies
+        run: npm install
+      - name: Build
+        run: npm run build
+  tests:
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Rodando ESLint
+        run: npm run lint
+      - name: Rodando ESLint fix
+        run: npm run lint:fix
+      - name: Rodando testes
+        run: npm run test:ci
+  deploy:
+    runs-on: ubuntu-latest
+    needs: tests
+    steps:
+      - name: Instalando dependências
+        run: npm install -g vercel@latest
+      - name: Deploy
+        run: vercel --prod --yes --token=${{secrets.GITHUB_TOKEN}}
+        env:
+          VERCEL_ORG_ID: ${{secrets.}}
+          VERCEL_PROJECT_ID: ${{secrets.GITHUB_TOKEN}}
+    
+  
