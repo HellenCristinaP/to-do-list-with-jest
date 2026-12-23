@@ -13,14 +13,16 @@ jobs:
     steps:
       - name: Checkout actions
         uses: actions/checkout@v7
-      - name: Install dependencies
+      - name: Instalando dependências
         run: npm install
-      - name: Build
+      - name: Rodando build
         run: npm run build
   tests:
     runs-on: ubuntu-latest
     needs: build
     steps:
+      - name: Instalando dependências
+        run: npm install
       - name: Rodando ESLint
         run: npm run lint
       - name: Rodando ESLint fix
