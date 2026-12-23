@@ -14,31 +14,33 @@ jobs:
       - name: Checkout actions
         uses: actions/checkout@v7
       - name: Instalando dependências
-        run: npm install
+        run: npm ci
       - name: Rodando build
         run: npm run build
   tests:
     runs-on: ubuntu-latest
     needs: build
     steps:
+      - name: Checkout actions
+        uses: actions/checkout@v7
       - name: Instalando dependências
-        run: npm install
+        run: npm ci
       - name: Rodando ESLint
         run: npm run lint
-      - name: Rodando ESLint fix
-        run: npm run lint:fix
       - name: Rodando testes
         run: npm run test:ci
   deploy:
     runs-on: ubuntu-latest
     needs: tests
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
       - name: Instalando dependências
         run: npm install -g vercel@latest
       - name: Deploy
-        run: vercel --prod --yes --token=${{secrets.GITHUB_TOKEN}}
+        run: vercel deploy --prod --yes --token="$VERCEL_TOKEN"
         env:
-          VERCEL_ORG_ID: ${{secrets.VERCEL_ORG_ID}}
-          VERCEL_PROJECT_ID: ${{secrets.GITHUB_TOKEN}}
-    
-  
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
