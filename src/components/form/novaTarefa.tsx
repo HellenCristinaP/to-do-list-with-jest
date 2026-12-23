@@ -19,7 +19,7 @@ export default function NovaTarefa() {
         if (isValid) {
             try {
                 axios
-                    .post(`${process.env.NEXT_PUBLIC_URL_API}/tasks`, {
+                    .post(`${process.env.NEXT_PUBLIC_URL_API}/`, {
                         text: values.title,
                         description: values.description,
                         status: "pending"
