@@ -29,7 +29,7 @@ describe("Page", () => {
     
     await waitFor(() =>
       expect(axios.get).toHaveBeenCalledWith(
-        `${process.env.NEXT_PUBLIC_URL_API}/tasks`
+        `${process.env.NEXT_PUBLIC_URL_API}/`
       )
     );
 

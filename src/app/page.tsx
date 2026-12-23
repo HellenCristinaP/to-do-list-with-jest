@@ -9,7 +9,7 @@ export default async function Page() {
 
   try {
     const response = await axios.get<Data[]>(
-      `${process.env.NEXT_PUBLIC_URL_API}/tasks`
+      `${process.env.NEXT_PUBLIC_URL_API}/`
     );
     tasks = response.data;
   } catch (error) {
@@ -19,12 +19,27 @@ export default async function Page() {
   }
 
   return (
-    <div>
-      <h1>Seja bem-vindo ao To-Do List com Jest</h1>
+    <main className="page-shell">
+      <header className="topbar">
+        <div className="brand">
+          <span className="brand-mark" aria-hidden="true">✓</span>
+          <span>Organize seu dia, sem estresse</span>
+        </div>
+        <span className="topbar-caption">ORGANIZAÇÃO PESSOAL</span>
+      </header>
 
-      <NovaTarefa />
+      <section className="intro" aria-labelledby="page-title">
+        <p className="eyebrow">UM DIA DE CADA VEZ</p>
+        <h1 id="page-title">Seja bem-vindo ao To-Do List com Jest</h1>
+        <p className="intro-copy">
+          Organize suas prioridades e acompanhe o que precisa ser feito.
+        </p>
+      </section>
 
-      <List list={tasks} />
-    </div>
+      <div className="workspace">
+        <NovaTarefa />
+        <List list={tasks} />
+      </div>
+    </main>
   );
 }

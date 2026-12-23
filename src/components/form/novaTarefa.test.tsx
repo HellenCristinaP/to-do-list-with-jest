@@ -64,7 +64,7 @@ describe("NovaTarefa", () => {
 
         await waitFor(() =>
             expect(mockAPI.post).toHaveBeenCalledWith(
-                `${process.env.NEXT_PUBLIC_URL_API}/tasks`,
+                `${process.env.NEXT_PUBLIC_URL_API}/`,
                 {
                     text: 'Lavar louça',
                     description: 'lavar meio dia',

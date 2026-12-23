@@ -6,6 +6,7 @@ interface TaskStore {
     setTasks: (tasks: Data[]) => void;
     addTask: (task: Data) => void;
     deleteTask: (id: string) => void;
+    updateTask: (id: string, updates: Partial<Data>) => void;
 }
 
 export const useTaskStore = create<TaskStore>((set) => ({
@@ -23,6 +24,13 @@ export const useTaskStore = create<TaskStore>((set) => ({
         set((state) => ({
             tasks: state.tasks.filter(
                 (task) => task._id !== id
+            ),
+        })),
+
+    updateTask: (id, updates) =>
+        set((state) => ({
+            tasks: state.tasks.map((task) =>
+                task._id === id ? { ...task, ...updates } : task
             ),
         })),
 }));
